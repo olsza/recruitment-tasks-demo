@@ -1,4 +1,6 @@
 {
     "Task :number": "Zadanie :number",
-    "Task :number demo": "Demo zadania :number"
+    "Task :number demo": "Demo zadania :number",
+    "Task not found": "Zadania nie znaleziono",
+    "Selected date: :date": "Wybrana data: :date"
 }
