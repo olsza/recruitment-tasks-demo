@@ -30,7 +30,7 @@ class DemoTask2 extends Component
     public function rules(): array
     {
         return [
-            'position' => ['required', 'min:2', 'alpha_num', new PositionCheckRule()],
+            'position' => ['required', 'min:2', 'alpha_num', new PositionCheckRule($this->charsColumns)],
             'charsColumnString'    => ['required', 'string', 'min:1'],
             'charsColumns'    => ['required', 'array', new CharsColumnCheckRule()],
         ];

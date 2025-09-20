@@ -7,8 +7,19 @@ use Illuminate\Contracts\Validation\ValidationRule;
 
 class PositionCheckRule implements ValidationRule
 {
+    public function __construct(private array $charsColumns)
+    {
+    }
+
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
+        // the $value is not in the $charsColumns list
+        $charsColumnsUpper = array_map('strtoupper', $this->charsColumns);
+        $valueUpper = strtoupper($value);
+        if (!in_array($valueUpper, $charsColumnsUpper, true)) {
+            $fail('The :attribute must be one of the following: ' . implode(', ', $this->charsColumns) . '.');
+            return;
+        }
         // check if a digit is present
         if (!preg_match('/\d/', $value)) {
             $fail('The :attribute must contain at least one number.');
