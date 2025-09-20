@@ -16,6 +16,8 @@ class DemoTask2 extends Component
 
     public $result = '';
 
+    private $positionXY = [];
+
     public function mount(): void
     {
 //        $this->charsColumns = $this->setDefaultList();
@@ -39,7 +41,7 @@ class DemoTask2 extends Component
         $this->charsColumns = (array) explode(',', $this->charsColumnString);
         $this->validate();
 
-        $this->result = $this->calculatePosition('cc');
+        $this->result = $this->calculatePosition($this->position);
 
     }
 
@@ -60,7 +62,11 @@ class DemoTask2 extends Component
 
     private function calculatePosition(string $position): string
     {
-        return 'ttt';
+        $this->positionXY = $this->generationPositionXY($position);
+        $this->positionXY['x'] = $this->converterCharsToNumber($this->positionXY['x']);
+
+
+        return $this->positionXY['x'] . '.' . $this->positionXY['y'];
     }
 
     private function defaultList(): array
@@ -93,5 +99,36 @@ class DemoTask2 extends Component
             'Y',
             'Z',
         ];
+    }
+
+    private function generationPositionXY(string $position): array
+    {
+        //podziel na pozycje x i y, rozdzielajac $position na na znaki i liczby, gdzie x to litera, a y to liczba np. CF67 to CF i 67
+        preg_match('/([A-Za-z]+)([0-9]+)/', $position, $matches);
+        if (count($matches) !== 3) {
+            return [];
+        }
+        $x = $matches[1];
+        $y = (int) $matches[2];
+
+        return ['x' => $x, 'y' => $y];
+    }
+
+    private function converterCharsToNumber(string $chars): int
+    {
+        $chars = strtoupper($chars);
+        $length = strlen($chars);
+        $number = 0;
+
+        for ($i = 0; $i < $length; $i++) {
+            $char = $chars[$i];
+            $index = array_search($char, $this->charsColumns);
+            if ($index === false) {
+                return 0;
+            }
+            $number = $number * count($this->charsColumns) + ($index + 1);
+        }
+
+        return $number;
     }
 }
