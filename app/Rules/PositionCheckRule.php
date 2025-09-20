@@ -13,13 +13,6 @@ class PositionCheckRule implements ValidationRule
 
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        // the $value is not in the $charsColumns list
-        $charsColumnsUpper = array_map('strtoupper', $this->charsColumns);
-        $valueUpper = strtoupper($value);
-        if (!in_array($valueUpper, $charsColumnsUpper, true)) {
-            $fail('The :attribute must be one of the following: ' . implode(', ', $this->charsColumns) . '.');
-            return;
-        }
         // check if a digit is present
         if (!preg_match('/\d/', $value)) {
             $fail('The :attribute must contain at least one number.');
@@ -34,5 +27,18 @@ class PositionCheckRule implements ValidationRule
             $fail('The :attribute must start with letters followed by numbers.');
         }
 
+        // the $value is not in the $charsColumns list
+        preg_match('/([A-Za-z]+)([0-9]+)/', $value, $matches);
+        $positionX = strtoupper($matches[1]);
+        $positionX = mb_str_split($positionX);
+
+        $charsColumnsUpper = array_map('strtoupper', $this->charsColumns);
+
+        foreach ($positionX as $char) {
+            if (!in_array($char, $charsColumnsUpper, true)) {
+                $fail('The :attribute must start with a valid column letter from the list: ' . implode(', ', $this->charsColumns) . '.');
+                return;
+            }
+        }
     }
 }
