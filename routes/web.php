@@ -15,6 +15,4 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/task/{task}', function ($task) {
-    return 'Task '.$task;
-})->name('task');
+Route::get('/task/{task}', 'App\Http\Controllers\SwitchDemoTaskController@index')->name('task');
