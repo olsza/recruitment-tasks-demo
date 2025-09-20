@@ -2,6 +2,12 @@
 
 use Illuminate\Support\Facades\Route;
 
+Route::get('/set-lang/{lang}', function (string $lang) {
+    App::setLocale($lang);
+    session()->put('locale', $lang);
+    return redirect()->back();
+})->name('set-lang');
+
 Route::get('/', function () {
     return view('welcome');
 });
