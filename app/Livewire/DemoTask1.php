@@ -8,9 +8,16 @@ class DemoTask1 extends Component
 {
     public $date;
 
+    public $showCalendar = '';
+
     public function mount()
     {
         $this->date = now()->format('Y-m-d');
+    }
+
+    public function geneationCalendary()
+    {
+        return "Tu kalendarz dla $this->date";
     }
 
     public function render()
