@@ -11,3 +11,7 @@ Route::get('/set-lang/{lang}', function (string $lang) {
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::get('/task/{task}', function ($task) {
+    return 'Task '.$task;
+})->name('task');
