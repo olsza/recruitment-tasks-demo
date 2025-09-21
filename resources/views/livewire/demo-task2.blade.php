@@ -17,7 +17,7 @@
     </div>
     <hr>
     <div class="mt-10 w-auto px-3 py-2 border rounded">
-    <label for="positions" class="mt-10 pr-2">{{ __('Positions:') }}</label>
+    <label for="positions" class="mt-10 pr-2">{{ __('Position:') }}</label>
     <input name="position" type="text" wire:model.live.debounce="position" placeholder="{{ __('e.g. AB32') }}" />
     </div>
     <div>
