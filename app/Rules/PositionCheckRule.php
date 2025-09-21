@@ -15,29 +15,34 @@ class PositionCheckRule implements ValidationRule
     {
         // check if a digit is present
         if (!preg_match('/\d/', $value)) {
-            $fail('The :attribute must contain at least one number.');
+            $fail(__('The :attribute must contain at least one number.'));
         }
         // check if a letter is present
         if (!preg_match('/[a-zA-Z]/', $value)) {
-            $fail('The :attribute must contain at least one letter.');
+            $fail(__('The :attribute must contain at least one letter.'));
         }
 
         // check if a letter is at the beginning and a number at the end
         if (!preg_match('/^[a-zA-Z]+\d+$/', $value)) {
-            $fail('The :attribute must start with letters followed by numbers.');
+            $fail(__('The :attribute must start with letters followed by numbers.'));
         }
 
         // the $value is not in the $charsColumns list
         preg_match('/([A-Za-z]+)([0-9]+)/', $value, $matches);
-        $positionX = strtoupper($matches[1]);
-        $positionX = mb_str_split($positionX);
+        if (count($matches) !== 3) {
+            $fail(__('The :attribute format is invalid.'));
+        } else {
 
-        $charsColumnsUpper = array_map('strtoupper', $this->charsColumns);
+            $positionX = strtoupper($matches[1]);
+            $positionX = mb_str_split($positionX);
 
-        foreach ($positionX as $char) {
-            if (!in_array($char, $charsColumnsUpper, true)) {
-                $fail('The :attribute must start with a valid column letter from the list: ' . implode(', ', $this->charsColumns) . '.');
-                return;
+            $charsColumnsUpper = array_map('strtoupper', $this->charsColumns);
+
+            foreach ($positionX as $char) {
+                if (!in_array($char, $charsColumnsUpper, true)) {
+                    $fail(__('The :attribute must start with a valid column letter from the list: :chars', ['chars' => implode(', ', $this->charsColumns)]));
+                    return;
+                }
             }
         }
     }
