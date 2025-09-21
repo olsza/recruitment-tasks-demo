@@ -15,19 +15,19 @@ class CharsColumnCheckRule implements ValidationRule
             foreach ($value as $item) {
                 $valuesUpper[] = strtoupper($item);
                 if (!preg_match('/^[A-Za-z]$/', $item)) {
-                    $fail('The :attribute must contain only single letters.');
+                    $fail(__('The :attribute must contain only single letters.'));
                     return;
                 }
 
                 if (preg_match('/\s/', $item)) {
-                    $fail('The :attribute must not contain spaces or special characters.');
+                    $fail(__('The :attribute must not contain spaces or special characters.'));
                     return;
                 }
             }
         }
 
         if (count(array_unique($valuesUpper)) !== count($value)) {
-            $fail('The :attribute must contain only unique letters.');
+            $fail(__('The :attribute must contain only unique letters.'));
             return;
         }
     }
