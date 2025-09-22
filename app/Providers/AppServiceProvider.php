@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Carbon\CarbonImmutable;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +21,27 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        $latestMtime = null;
+        $root = base_path();
+
+        $iterator = new \RecursiveIteratorIterator(
+            new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS)
+        );
+
+        foreach ($iterator as $file) {
+            if ($file->isFile()) {
+                $mtime = $file->getMTime();
+                if ($latestMtime === null || $mtime > $latestMtime) {
+                    $latestMtime = $mtime;
+                }
+            }
+        }
+
+        $updatedAt = $latestMtime
+            ? CarbonImmutable::createFromTimestamp($latestMtime)->timezone(config('app.timezone'))
+            : null;
+        View::share([
+            'appVersion' => $updatedAt,
+        ]);
     }
 }
