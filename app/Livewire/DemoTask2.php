@@ -38,7 +38,7 @@ class DemoTask2 extends Component
 
     public function checkPositions(): void
     {
-        $this->charsColumns = (array) explode(',', $this->charsColumnString);
+        $this->charsColumns = (array) explode(',', strtoupper($this->charsColumnString));
         $this->validate();
 
         $this->result = $this->calculatePosition($this->position);
