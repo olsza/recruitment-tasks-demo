@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Middleware\SetLocaleFromSessionMiddleware;
 
 Route::get('/set-lang/{lang}', function (string $lang) {
     config()->set('app.locale', $lang);
@@ -13,6 +14,7 @@ Route::get('/set-lang/{lang}', function (string $lang) {
 
 Route::get('/', function () {
     return view('welcome');
-});
+})->middleware(setLocaleFromSessionMiddleware::class);
 
-Route::get('/task/{task}', 'App\Http\Controllers\SwitchDemoTaskController@index')->name('task');
+Route::get('/task/{task}', 'App\Http\Controllers\SwitchDemoTaskController@index')->name('task')
+    ->middleware(setLocaleFromSessionMiddleware::class);
