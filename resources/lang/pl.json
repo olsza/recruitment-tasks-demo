@@ -26,5 +26,6 @@
     "The :attribute must contain only single letters.": "Pole :attribute może zawierać wyłącznie pojedyncze litery.",
     "The :attribute must not contain spaces or special characters.": "Pole :attribute nie może zawierać spacji ani znaków specjalnych.",
     "The :attribute must contain only unique letters.": "Pole :attribute może zawierać wyłącznie unikalne litery.",
+    "Version: :number": "Wersja: :number",
     "": ""
 }
