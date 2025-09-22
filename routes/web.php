@@ -14,7 +14,8 @@ Route::get('/set-lang/{lang}', function (string $lang) {
 
 Route::get('/', function () {
     return view('welcome');
-})->middleware(setLocaleFromSessionMiddleware::class);
+})->name('home')
+    ->middleware(setLocaleFromSessionMiddleware::class);
 
 Route::get('/task/{task}', 'App\Http\Controllers\SwitchDemoTaskController@index')->name('task')
     ->middleware(setLocaleFromSessionMiddleware::class);
